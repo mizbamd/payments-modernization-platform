@@ -3,7 +3,7 @@
 The patterns in this repository are domain-agnostic. The "ledger + settlement saga + strangler
 modernization" shape recurs across regulated, high-stakes industries. Only the nouns change.
 
-| This repo's concept | Banking / Payments (Capital One, Citi) | Health (UnitedHealth, McKesson) | Asset mgmt / PE (BlackRock, Blackstone) | Retail / Restaurant (CVS, Uline, McDonald's) |
+| This repo's concept | Banking / Payments | Healthcare / Claims | Asset Management / Private Equity | Retail / Restaurant |
 |---|---|---|---|---|
 | `PaymentPosted` (double-entry) | Payment / card posting | Claim adjudication line | Trade / position movement | Settlement of order / payout |
 | Settlement SAGA + compensation | Funds settlement across rails | Claim -> payer -> provider workflow | Trade lifecycle (match, clear, settle) | Order capture -> fulfillment -> refund |

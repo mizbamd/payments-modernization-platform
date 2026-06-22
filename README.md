@@ -8,7 +8,7 @@
 > transactional-outbox CDC, an Anti-Corruption Layer, and canary progressive delivery.
 
 This is the anchor of the [Enterprise Platform Reference Architecture](../README.md). It distills a
-modernization playbook proven at Fortune-1 scale into a small, runnable system. See
+modernization playbook proven at global enterprise scale into a small, runnable system. See
 [`docs/INDUSTRY-APPLICABILITY.md`](docs/INDUSTRY-APPLICABILITY.md) for how the same patterns map to
 banking, healthcare claims, asset management, and retail.
 
@@ -63,6 +63,7 @@ then run a failing settlement that triggers the compensating reversal.
 ## Documentation
 - [System design + capacity math + SLOs](docs/SYSTEM-DESIGN.md)
 - [Industry applicability](docs/INDUSTRY-APPLICABILITY.md)
+- Business & governance: [BRD](docs/BRD.md) - [SOP](docs/SOP.md) - [NFR](docs/NFR.md) - [Cost savings](docs/COST-SAVINGS.md)
 - Architecture Decision Records: [`docs/adr/`](docs/adr/)
 - Canary / progressive delivery: [`deploy/k8s/canary/`](deploy/k8s/canary/)
 
