@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: ledger-service
-          image: ghcr.io/REPLACE_ME/ledger-service:latest
+          image: ghcr.io/mizbamd/ledger-service:latest
           ports:
             - containerPort: 8081
           readinessProbe:

@@ -1,6 +1,6 @@
 # payments-modernization-platform
 
-[![CI](https://github.com/REPLACE_ME/payments-modernization-platform/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
+[![CI](https://github.com/mizbamd/payments-modernization-platform/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
 
 > Reference implementation: safely modernizing a mission-critical legacy payments/settlement core
 > into a cloud-native, event-driven platform using the **Strangler Fig** pattern -- no big-bang
