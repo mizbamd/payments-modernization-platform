@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: settlement-orchestrator
+  datasource:
+    url: jdbc:h2:mem:settlement;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8082
+
+ledger:
+  base-url: ${LEDGER_BASE_URL:http://localhost:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+ledger:
+  base-url: http://ledger-service:8081

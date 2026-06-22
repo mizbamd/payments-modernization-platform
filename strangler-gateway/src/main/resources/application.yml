@@ -1,0 +1,84 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: strangler-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - AddResponseHeader=X-Served-Via, strangler-gateway
+      routes:
+        # --- Strangler fig: split account reads between legacy and new by weight ---
+        # Start at 90/10 and shift toward the new service as confidence grows.
+        - id: accounts-legacy
+          uri: ${LEGACY_URI:http://localhost:8080}
+          predicates:
+            - Path=/accounts/**
+            - Weight=accounts, 90
+          filters:
+            - RewritePath=/accounts/(?<seg>.*), /legacy/accounts/$\{seg}
+            - AddResponseHeader=X-Routed-To, legacy-core
+        - id: accounts-modern
+          uri: ${LEDGER_URI:http://localhost:8081}
+          predicates:
+            - Path=/accounts/**
+            - Weight=accounts, 10
+          filters:
+            - RewritePath=/accounts/(?<seg>.*), /api/accounts/$\{seg}
+            - AddResponseHeader=X-Routed-To, ledger-service
+
+        # --- Straight pass-through routes ---
+        - id: payments
+          uri: ${LEDGER_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/payments/**
+        - id: settlements
+          uri: ${SETTLEMENT_URI:http://localhost:8082}
+          predicates:
+            - Path=/api/settlements/**
+        - id: legacy-passthrough
+          uri: ${LEGACY_URI:http://localhost:8080}
+          predicates:
+            - Path=/legacy/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  cloud:
+    gateway:
+      routes:
+        - id: accounts-legacy
+          uri: http://legacy-core:8080
+          predicates:
+            - Path=/accounts/**
+            - Weight=accounts, 90
+          filters:
+            - RewritePath=/accounts/(?<seg>.*), /legacy/accounts/$\{seg}
+        - id: accounts-modern
+          uri: http://ledger-service:8081
+          predicates:
+            - Path=/accounts/**
+            - Weight=accounts, 10
+          filters:
+            - RewritePath=/accounts/(?<seg>.*), /api/accounts/$\{seg}
+        - id: payments
+          uri: http://ledger-service:8081
+          predicates:
+            - Path=/api/payments/**
+        - id: settlements
+          uri: http://settlement-orchestrator:8082
+          predicates:
+            - Path=/api/settlements/**
+        - id: legacy-passthrough
+          uri: http://legacy-core:8080
+          predicates:
+            - Path=/legacy/**
