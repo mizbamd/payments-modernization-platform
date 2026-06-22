@@ -1,4 +1,4 @@
-name: fintech-modernization
+name: payments-modernization-platform
 
 services:
   redpanda:

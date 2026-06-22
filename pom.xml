@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.reference.fintech</groupId>
-    <artifactId>fintech-modernization</artifactId>
+    <artifactId>payments-modernization-platform</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
-    <name>fintech-modernization</name>
+    <name>payments-modernization-platform</name>
     <description>Strangler-fig modernization of a legacy payments/settlement platform</description>
 
     <parent>

@@ -15,7 +15,7 @@ failure (a rail rejection after the ledger posted triggers a ledger reversal). O
 chosen over choreography because the workflow is non-trivial and we want one place to reason about
 state, timeouts, and compensation.
 
-The companion `pricing-platform` repo intentionally demonstrates the **choreography** variant for
+The companion `pricing-orchestration` repo intentionally demonstrates the **choreography** variant for
 contrast.
 
 ## Consequences

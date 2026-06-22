@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>io.reference.fintech</groupId>
-        <artifactId>fintech-modernization</artifactId>
+        <artifactId>payments-modernization-platform</artifactId>
         <version>1.0.0</version>
     </parent>
 

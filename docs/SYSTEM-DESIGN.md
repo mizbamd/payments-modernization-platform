@@ -27,7 +27,7 @@ Assume 50,000 TPS peak, average event payload ~500 bytes.
   ops/s; beyond a single Postgres primary => shard the event store by `aggregateId` hash, or use a
   log-structured store (e.g. Cassandra/ScyllaDB) for the append-only log with Postgres for projections.
 - Storage growth: ~2.1 TB/day => tiered retention. Hot (30d) in primary, warm/cold offloaded to the
-  lakehouse (see `lakehouse-pipeline`) which also serves analytics and the async projection rebuild.
+  lakehouse (see `streaming-lakehouse-platform`) which also serves analytics and the async projection rebuild.
 
 ## 4. Component view
 ```mermaid
@@ -39,7 +39,7 @@ flowchart TB
   legacy -->|outbox CDC| kafka[(Kafka)]
   ledger -->|domain events| kafka
   settle -->|REST| ledger
-  kafka --> lake[lakehouse-pipeline]
+  kafka --> lake[streaming-lakehouse-platform]
   subgraph ledgerInternals [ledger-service]
     cmd[Command side: event store] --> proj[Projection: account_balance]
   end
